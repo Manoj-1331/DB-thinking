@@ -1,0 +1,91 @@
+customer [icon: user] {
+id string pk
+name string
+phone string
+email string
+address string
+createdAt date
+updatedAt date
+}
+
+category [icon: tag] {
+id string pk
+name string
+}
+
+product [icon: box] {
+id string pk
+name string
+description string
+type string  // thrift / handmade
+price number
+categoryId string fk
+createdAt date
+updatedAt date
+}
+
+product_variant [icon: layers] {
+id string pk
+productId string fk
+size string
+color string
+condition string   // mainly for thrift items
+sku string
+}
+
+inventory [icon: database] {
+id string pk
+product_variantId string fk
+quantity number   // 1 for thrift, >1 for handmade
+}
+
+order [icon: shopping-bag] {
+id string pk
+customerId string fk
+orderDate date
+totalAmount number
+status string   // pending / confirmed / shipped / delivered / cancelled
+}
+
+order_item [icon: list] {
+id string pk
+orderId string fk
+product_variantId string fk
+quantity number
+price number
+}
+
+payment [icon: credit-card] {
+id string pk
+orderId string fk
+amount number
+payment_type string   // UPI / COD / bank transfer
+status string   // paid / pending / failed
+paymentDate date
+}
+
+shipment [icon: truck] {
+id string pk
+orderId string fk
+address string
+status string   // shipped / in transit / delivered
+trackingNumber string
+shippedDate date
+deliveredDate date
+}
+
+
+
+customer.id < order.customerId
+
+category.id < product.categoryId
+
+product.id < product_variant.productId
+
+product_variant.id - inventory.product_variantId
+
+order.id < order_item.orderId
+product_variant.id < order_item.product_variantId
+
+order.id - payment.orderId
+order.id - shipment.orderId
